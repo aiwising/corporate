@@ -1,0 +1,497 @@
+# Файл: corporate/common/decisions/TFR_sphere_of_influence_decisions.txt
+# Решения для борьбы за сферы влияния между OZON и Wildberries перед войной
+
+SOV_sphere_of_influence_category = {
+	icon = generic_political_actions
+	picture = "GFX_SOV_sphera_picture"
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	priority = 50
+	
+	# Описание с переменными
+	dynamic_description = {
+		text = SOV_sphere_category_desc
+		trigger = { always = yes }
+	}
+}
+
+# ==========================================
+# МОСКВА И ЦЕНТР
+# ==========================================
+sphere_secure_moscow_ozon = {
+	icon = generic_impact_factory
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+		has_completed_focus = SOV_neizbezhno
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	available = {
+		check_variable = { SOV_sphere_moscow_ozon < 100 }
+		has_political_power > 49
+	}
+	
+	cost = 50
+	days_remove = 20
+	
+	remove_effect = {
+		custom_effect_tooltip = sphere_gain_ozon_moscow_tt
+		hidden_effect = {
+			add_to_variable = { SOV_sphere_moscow_ozon = 15 }
+			clamp_variable = { var = SOV_sphere_moscow_ozon min = 0 max = 100 }
+			
+			# Шанс ответного действия WB
+			random_list = {
+				50 = {
+					add_to_variable = { SOV_sphere_moscow_wb = 8 }
+					clamp_variable = { var = SOV_sphere_moscow_wb min = 0 max = 100 }
+				}
+				50 = { }
+			}
+		}
+	}
+	
+	ai_will_do = {
+		factor = 2.0
+	}
+}
+
+sphere_secure_moscow_wb = {
+	icon = generic_impact_factory
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+		has_completed_focus = SOV_neizbezhno
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	available = {
+		check_variable = { SOV_sphere_moscow_wb < 100 }
+		has_political_power > 49
+	}
+	
+	cost = 50
+	days_remove = 20
+	
+	remove_effect = {
+		custom_effect_tooltip = sphere_gain_wb_moscow_tt
+		hidden_effect = {
+			add_to_variable = { SOV_sphere_moscow_wb = 15 }
+			clamp_variable = { var = SOV_sphere_moscow_wb min = 0 max = 100 }
+			
+			random_list = {
+				50 = {
+					add_to_variable = { SOV_sphere_moscow_ozon = 8 }
+					clamp_variable = { var = SOV_sphere_moscow_ozon min = 0 max = 100 }
+				}
+				50 = { }
+			}
+		}
+	}
+	
+	ai_will_do = {
+		factor = 2.0
+	}
+}
+
+# ==========================================
+# УРАЛ
+# ==========================================
+sphere_secure_ural_ozon = {
+	icon = generic_impact_factory
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+		has_completed_focus = SOV_neizbezhno
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	available = {
+		check_variable = { SOV_sphere_ural_ozon < 100 }
+		has_political_power > 49
+	}
+	
+	cost = 50
+	days_remove = 20
+	
+	remove_effect = {
+		custom_effect_tooltip = sphere_gain_ozon_ural_tt
+		hidden_effect = {
+			add_to_variable = { SOV_sphere_ural_ozon = 15 }
+			clamp_variable = { var = SOV_sphere_ural_ozon min = 0 max = 100 }
+			
+			random_list = {
+				50 = {
+					add_to_variable = { SOV_sphere_ural_wb = 8 }
+					clamp_variable = { var = SOV_sphere_ural_wb min = 0 max = 100 }
+				}
+				50 = { }
+			}
+		}
+	}
+	
+	ai_will_do = {
+		factor = 1.5
+	}
+}
+
+sphere_secure_ural_wb = {
+	icon = generic_impact_factory
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+		has_completed_focus = SOV_neizbezhno
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	available = {
+		check_variable = { SOV_sphere_ural_wb < 100 }
+		has_political_power > 49
+	}
+	
+	cost = 50
+	days_remove = 20
+	
+	remove_effect = {
+		custom_effect_tooltip = sphere_gain_wb_ural_tt
+		hidden_effect = {
+			add_to_variable = { SOV_sphere_ural_wb = 15 }
+			clamp_variable = { var = SOV_sphere_ural_wb min = 0 max = 100 }
+			
+			random_list = {
+				50 = {
+					add_to_variable = { SOV_sphere_ural_ozon = 8 }
+					clamp_variable = { var = SOV_sphere_ural_ozon min = 0 max = 100 }
+				}
+				50 = { }
+			}
+		}
+	}
+	
+	ai_will_do = {
+		factor = 1.5
+	}
+}
+
+# ==========================================
+# СИБИРЬ
+# ==========================================
+sphere_secure_siberia_ozon = {
+	icon = generic_impact_factory
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+		has_completed_focus = SOV_neizbezhno
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	available = {
+		check_variable = { SOV_sphere_siberia_ozon < 100 }
+		has_political_power > 49
+	}
+	
+	cost = 50
+	days_remove = 20
+	
+	remove_effect = {
+		custom_effect_tooltip = sphere_gain_ozon_siberia_tt
+		hidden_effect = {
+			add_to_variable = { SOV_sphere_siberia_ozon = 15 }
+			clamp_variable = { var = SOV_sphere_siberia_ozon min = 0 max = 100 }
+			
+			random_list = {
+				50 = {
+					add_to_variable = { SOV_sphere_siberia_wb = 8 }
+					clamp_variable = { var = SOV_sphere_siberia_wb min = 0 max = 100 }
+				}
+				50 = { }
+			}
+		}
+	}
+	
+	ai_will_do = {
+		factor = 1.0
+	}
+}
+
+sphere_secure_siberia_wb = {
+	icon = generic_impact_factory
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+		has_completed_focus = SOV_neizbezhno
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	available = {
+		check_variable = { SOV_sphere_siberia_wb < 100 }
+		has_political_power > 49
+	}
+	
+	cost = 50
+	days_remove = 20
+	
+	remove_effect = {
+		custom_effect_tooltip = sphere_gain_wb_siberia_tt
+		hidden_effect = {
+			add_to_variable = { SOV_sphere_siberia_wb = 15 }
+			clamp_variable = { var = SOV_sphere_siberia_wb min = 0 max = 100 }
+			
+			random_list = {
+				50 = {
+					add_to_variable = { SOV_sphere_siberia_ozon = 8 }
+					clamp_variable = { var = SOV_sphere_siberia_ozon min = 0 max = 100 }
+				}
+				50 = { }
+			}
+		}
+	}
+	
+	ai_will_do = {
+		factor = 1.0
+	}
+}
+
+# ==========================================
+# ЮГ РОССИИ
+# ==========================================
+sphere_secure_south_ozon = {
+	icon = generic_impact_factory
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+		has_completed_focus = SOV_neizbezhno
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	available = {
+		check_variable = { SOV_sphere_south_ozon < 100 }
+		has_political_power > 49
+	}
+	
+	cost = 50
+	days_remove = 20
+	
+	remove_effect = {
+		custom_effect_tooltip = sphere_gain_ozon_south_tt
+		hidden_effect = {
+			add_to_variable = { SOV_sphere_south_ozon = 15 }
+			clamp_variable = { var = SOV_sphere_south_ozon min = 0 max = 100 }
+			
+			random_list = {
+				50 = {
+					add_to_variable = { SOV_sphere_south_wb = 8 }
+					clamp_variable = { var = SOV_sphere_south_wb min = 0 max = 100 }
+				}
+				50 = { }
+			}
+		}
+	}
+	
+	ai_will_do = {
+		factor = 1.0
+	}
+}
+
+sphere_secure_south_wb = {
+	icon = generic_impact_factory
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+		has_completed_focus = SOV_neizbezhno
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	available = {
+		check_variable = { SOV_sphere_south_wb < 100 }
+		has_political_power > 49
+	}
+	
+	cost = 50
+	days_remove = 20
+	
+	remove_effect = {
+		custom_effect_tooltip = sphere_gain_wb_south_tt
+		hidden_effect = {
+			add_to_variable = { SOV_sphere_south_wb = 15 }
+			clamp_variable = { var = SOV_sphere_south_wb min = 0 max = 100 }
+			
+			random_list = {
+				50 = {
+					add_to_variable = { SOV_sphere_south_ozon = 8 }
+					clamp_variable = { var = SOV_sphere_south_ozon min = 0 max = 100 }
+				}
+				50 = { }
+			}
+		}
+	}
+	
+	ai_will_do = {
+		factor = 1.0
+	}
+}
+
+# ==========================================
+# ДАЛЬНИЙ ВОСТОК
+# ==========================================
+sphere_secure_far_east_ozon = {
+	icon = generic_impact_factory
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+		has_completed_focus = SOV_neizbezhno
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	available = {
+		check_variable = { SOV_sphere_far_east_ozon < 100 }
+		has_political_power > 49
+	}
+	
+	cost = 50
+	days_remove = 20
+	
+	remove_effect = {
+		custom_effect_tooltip = sphere_gain_ozon_far_east_tt
+		hidden_effect = {
+			add_to_variable = { SOV_sphere_far_east_ozon = 15 }
+			clamp_variable = { var = SOV_sphere_far_east_ozon min = 0 max = 100 }
+			
+			random_list = {
+				50 = {
+					add_to_variable = { SOV_sphere_far_east_wb = 8 }
+					clamp_variable = { var = SOV_sphere_far_east_wb min = 0 max = 100 }
+				}
+				50 = { }
+			}
+		}
+	}
+	
+	ai_will_do = {
+		factor = 0.8
+	}
+}
+
+sphere_secure_far_east_wb = {
+	icon = generic_impact_factory
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+		has_completed_focus = SOV_neizbezhno
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	available = {
+		check_variable = { SOV_sphere_far_east_wb < 100 }
+		has_political_power > 49
+	}
+	
+	cost = 50
+	days_remove = 20
+	
+	remove_effect = {
+		custom_effect_tooltip = sphere_gain_wb_far_east_tt
+		hidden_effect = {
+			add_to_variable = { SOV_sphere_far_east_wb = 15 }
+			clamp_variable = { var = SOV_sphere_far_east_wb min = 0 max = 100 }
+			
+			random_list = {
+				50 = {
+					add_to_variable = { SOV_sphere_far_east_ozon = 8 }
+					clamp_variable = { var = SOV_sphere_far_east_ozon min = 0 max = 100 }
+				}
+				50 = { }
+			}
+		}
+	}
+	
+	ai_will_do = {
+		factor = 0.8
+	}
+}
+
+# ==========================================
+# ФИНАЛИЗАЦИЯ РАЗДЕЛА СФЕР
+# ==========================================
+sphere_finalize_division = {
+	icon = generic_war
+	allowed = {
+		original_tag = SOV
+		has_country_flag = SOV_corporate_flag
+		has_completed_focus = SOV_neizbezhno
+	}
+	
+	visible = {
+		has_country_flag = SOV_corporate_flag
+		NOT = { has_global_flag = corporate_war_started }
+	}
+	
+	available = {
+		# Нужно иметь влияние хотя бы в 3 регионах
+		check_variable = { SOV_total_regions_ozon >= 3 }
+	}
+	
+	cost = 100
+	fire_only_once = yes
+	
+	complete_effect = {
+		country_event = { id = corporate.3 }
+		set_global_flag = corporate_war_started
+		hidden_effect = {
+			SOV_corporate_war_begins = yes
+		}
+	}
+	
+	ai_will_do = {
+		factor = 3.0
+	}
+}

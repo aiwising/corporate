@@ -1,0 +1,210 @@
+# Файл: gfx/interface/region_struggle_sprites.gfx
+# Спрайты для GUI борьбы за регионы России
+
+spriteTypes = {
+	# ==========================================
+	# ФОН КАРТЫ РОССИИ
+	# ==========================================
+	spriteType = {
+		name = "GFX_region_struggle_map_bg"
+		textureFile = "gfx/interface/region_struggle/map_background.dds"
+	}
+	
+	# ==========================================
+	# СПРАЙТЫ РЕГИОНОВ (ВИЗУАЛЬНЫЕ)
+	# Каждый регион - отдельная картинка с прозрачным фоном
+	# ==========================================
+	
+	# Москва и Центральный регион
+	spriteType = {
+		name = "GFX_region_moscow"
+		textureFile = "gfx/interface/regions/region_moscow.dds"
+	}
+	
+	# Ленинград/Санкт-Петербург
+	spriteType = {
+		name = "GFX_region_leningrad"
+		textureFile = "gfx/interface/regions/region_leningrad.dds"
+	}
+	
+	# Сталинград/Волгоград
+	spriteType = {
+		name = "GFX_region_stalingrad"
+		textureFile = "gfx/interface/regions/region_stalingrad.dds"
+	}
+	
+	# Урал/Свердловск
+	spriteType = {
+		name = "GFX_region_ural"
+		textureFile = "gfx/interface/regions/region_ural.dds"
+	}
+	
+	# Сибирь/Новосибирск
+	spriteType = {
+		name = "GFX_region_siberia"
+		textureFile = "gfx/interface/regions/region_siberia.dds"
+	}
+	
+	# Дальний Восток/Владивосток
+	spriteType = {
+		name = "GFX_region_far_east"
+		textureFile = "gfx/interface/regions/region_far_east.dds"
+	}
+	
+	# Калининград
+	spriteType = {
+		name = "GFX_region_kaliningrad"
+		textureFile = "gfx/interface/regions/region_kaliningrad.dds"
+	}
+	
+	# Крым
+	spriteType = {
+		name = "GFX_region_crimea"
+		textureFile = "gfx/interface/regions/region_crimea.dds"
+	}
+	
+	# ==========================================
+	# ПРОЗРАЧНЫЕ КНОПКИ ДЛЯ КЛИКА
+	# Эти спрайты должны быть полностью прозрачными
+	# или иметь такую же форму как регион для клика
+	# ==========================================
+	spriteType = {
+		name = "GFX_region_button_transparent"
+		textureFile = "gfx/interface/region_struggle/button_transparent.dds"
+	}
+	
+	# ==========================================
+	# ЭЛЕМЕНТЫ ИНТЕРФЕЙСА
+	# ==========================================
+	
+	# Фон правой панели информации
+	spriteType = {
+		name = "GFX_region_struggle_info_panel"
+		textureFile = "gfx/interface/region_struggle/info_panel_frame.dds"
+		borderSize = { 10 10 10 10 }
+	}
+	
+	# Фон полосы влияния
+	spriteType = {
+		name = "GFX_region_struggle_bar_bg"
+		textureFile = "gfx/interface/region_struggle/bar_background.dds"
+	}
+	
+	# Полоса влияния Красных
+	spriteType = {
+		name = "GFX_region_struggle_red_bar"
+		textureFile = "gfx/interface/region_struggle/red_bar.dds"
+	}
+	
+	# Полоса влияния Белых
+	spriteType = {
+		name = "GFX_region_struggle_white_bar"
+		textureFile = "gfx/interface/region_struggle/white_bar.dds"
+	}
+	
+	# ==========================================
+	# КНОПКИ ДЕЙСТВИЙ
+	# ==========================================
+	
+	# Кнопка поддержки Красных
+	spriteType = {
+		name = "GFX_region_struggle_btn_red"
+		textureFile = "gfx/interface/region_struggle/btn_red.dds"
+		noOfFrames = 3 # normal, hover, clicked
+	}
+	
+	# Кнопка поддержки Белых
+	spriteType = {
+		name = "GFX_region_struggle_btn_white"
+		textureFile = "gfx/interface/region_struggle/btn_white.dds"
+		noOfFrames = 3
+	}
+	
+	# Универсальная кнопка действия
+	spriteType = {
+		name = "GFX_region_struggle_btn_action"
+		textureFile = "gfx/interface/region_struggle/btn_action.dds"
+		noOfFrames = 3
+	}
+	
+	# Кнопка закрытия
+	spriteType = {
+		name = "GFX_region_struggle_btn_close"
+		textureFile = "gfx/interface/region_struggle/btn_close.dds"
+		noOfFrames = 3
+	}
+	
+	# ==========================================
+	# НИЖНЯЯ ПАНЕЛЬ
+	# ==========================================
+	spriteType = {
+		name = "GFX_region_struggle_bottom_bar"
+		textureFile = "gfx/interface/region_struggle/bottom_bar.dds"
+	}
+}
+
+# ==========================================
+# ИНСТРУКЦИЯ ПО СОЗДАНИЮ GFX
+# ==========================================
+# 
+# 1. ТРЕБОВАНИЯ К ФАЙЛАМ .DDS:
+#    - Формат: DDS (DirectDraw Surface)
+#    - Сжатие: DXT5 (поддерживает альфа-канал/прозрачность)
+#    - Альфа-канал: ОБЯЗАТЕЛЬНО для регионов и кнопок
+#    - Размер: Кратный 4 (64, 128, 256, 512, 1024, 2048)
+#
+# 2. КАК ДЕЛАТЬ РЕГИОНЫ:
+#    
+#    Способ А - Отдельные файлы (РЕКОМЕНДУЕТСЯ):
+#    - Откройте карту России в Photoshop/GIMP
+#    - Для каждого региона создайте новый слой
+#    - Обведите границы региона инструментом "Перо" или "Лассо"
+#    - Залейте регион цветом или текстурой
+#    - Сделайте фон полностью прозрачным
+#    - Сохраните как region_<name>.dds
+#    
+#    Способ Б - Атлас (для продвинутых):
+#    - Создайте один большой файл со всеми регионами
+#    - Используйте clipRect в GUI для отображения частей
+#    - Требует maskenshader для сложных границ
+#
+# 3. РАЗМЕРЫ И ПОЗИЦИИ:
+#    - Карта фона: 1920x1080 (на весь экран)
+#    - Регионы: подберите размер под реальные пропорции
+#    - Позиции кнопок должны точно совпадать с визуальными регионами
+#
+# 4. ЦВЕТОВАЯ СХЕМА:
+#    - Красные: используйте оттенки красного (#CC0000, #FF3333)
+#    - Белые: используйте оттенки белого/синего (#FFFFFF, #3366CC)
+#    - Нейтральные: серые или зелёные тона
+#
+# 5. СТРУКТУРА ПАПОК:
+#    Ваш мод/gfx/interface/
+#    ├── regions/
+#    │   ├── region_moscow.dds
+#    │   ├── region_leningrad.dds
+#    │   ├── region_stalingrad.dds
+#    │   ├── region_ural.dds
+#    │   ├── region_siberia.dds
+#    │   ├── region_far_east.dds
+#    │   ├── region_kaliningrad.dds
+#    │   └── region_crimea.dds
+#    └── region_struggle/
+#        ├── map_background.dds
+#        ├── button_transparent.dds
+#        ├── info_panel_frame.dds
+#        ├── bar_background.dds
+#        ├── red_bar.dds
+#        ├── white_bar.dds
+#        ├── btn_red.dds
+#        ├── btn_white.dds
+#        ├── btn_action.dds
+#        ├── btn_close.dds
+#        └── bottom_bar.dds
+#
+# 6. ОТЛАДКА ПОЗИЦИЙ:
+#    - Запустите игру с модом
+#    - В консоли введите: debug_gui
+#    - Откройте окно борьбы за регионы
+#    - Перетаскивайте элементы мышкой для точной настройки
+#    - Скопируйте новые координаты в .gui файл

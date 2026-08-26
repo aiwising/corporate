@@ -145,3 +145,96 @@ SOV_corporate_war_begins = {
 		}
 	}
 }
+
+# ==========================================
+# СКРИПТОВЫЕ ЭФФЕКТЫ ДЛЯ СФЕР ВЛИЯНИЯ
+# ==========================================
+
+# Подсчет контроля регионов для OZON
+SOV_calculate_sphere_regions_ozon = {
+	set_variable = { SOV_total_regions_ozon = 0 }
+	
+	# Москва
+	if = {
+		limit = { check_variable = { SOV_sphere_moscow_ozon > SOV_sphere_moscow_wb } }
+		add_to_variable = { SOV_total_regions_ozon = 1 }
+	}
+	# Урал
+	if = {
+		limit = { check_variable = { SOV_sphere_ural_ozon > SOV_sphere_ural_wb } }
+		add_to_variable = { SOV_total_regions_ozon = 1 }
+	}
+	# Сибирь
+	if = {
+		limit = { check_variable = { SOV_sphere_siberia_ozon > SOV_sphere_siberia_wb } }
+		add_to_variable = { SOV_total_regions_ozon = 1 }
+	}
+	# Юг
+	if = {
+		limit = { check_variable = { SOV_sphere_south_ozon > SOV_sphere_south_wb } }
+		add_to_variable = { SOV_total_regions_ozon = 1 }
+	}
+	# Дальний Восток
+	if = {
+		limit = { check_variable = { SOV_sphere_far_east_ozon > SOV_sphere_far_east_wb } }
+		add_to_variable = { SOV_total_regions_ozon = 1 }
+	}
+}
+
+# Подсчет контроля регионов для WLB
+SOV_calculate_sphere_regions_wb = {
+	set_variable = { SOV_total_regions_wb = 0 }
+	
+	# Москва
+	if = {
+		limit = { check_variable = { SOV_sphere_moscow_wb > SOV_sphere_moscow_ozon } }
+		add_to_variable = { SOV_total_regions_wb = 1 }
+	}
+	# Урал
+	if = {
+		limit = { check_variable = { SOV_sphere_ural_wb > SOV_sphere_ural_ozon } }
+		add_to_variable = { SOV_total_regions_wb = 1 }
+	}
+	# Сибирь
+	if = {
+		limit = { check_variable = { SOV_sphere_siberia_wb > SOV_sphere_siberia_ozon } }
+		add_to_variable = { SOV_total_regions_wb = 1 }
+	}
+	# Юг
+	if = {
+		limit = { check_variable = { SOV_sphere_south_wb > SOV_sphere_south_ozon } }
+		add_to_variable = { SOV_total_regions_wb = 1 }
+	}
+	# Дальний Восток
+	if = {
+		limit = { check_variable = { SOV_sphere_far_east_wb > SOV_sphere_far_east_ozon } }
+		add_to_variable = { SOV_total_regions_wb = 1 }
+	}
+}
+
+# Инициализация переменных сфер влияния
+SOV_init_sphere_variables = {
+	# Москва - стартовое влияние
+	set_variable = { SOV_sphere_moscow_ozon = 40 }
+	set_variable = { SOV_sphere_moscow_wb = 60 }
+	
+	# Урал - стартовое влияние
+	set_variable = { SOV_sphere_ural_ozon = 50 }
+	set_variable = { SOV_sphere_ural_wb = 50 }
+	
+	# Сибирь - стартовое влияние (WB сильнее)
+	set_variable = { SOV_sphere_siberia_ozon = 30 }
+	set_variable = { SOV_sphere_siberia_wb = 70 }
+	
+	# Юг - стартовое влияние
+	set_variable = { SOV_sphere_south_ozon = 50 }
+	set_variable = { SOV_sphere_south_wb = 50 }
+	
+	# Дальний Восток - стартовое влияние (OZON сильнее)
+	set_variable = { SOV_sphere_far_east_ozon = 60 }
+	set_variable = { SOV_sphere_far_east_wb = 40 }
+	
+	# Запускаем первичный подсчет
+	SOV_calculate_sphere_regions_ozon = yes
+	SOV_calculate_sphere_regions_wb = yes
+}

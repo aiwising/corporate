@@ -1,0 +1,328 @@
+# Файл: interface/region_struggle_window.gui
+# Красивая GUI для борьбы за регионы России
+# Основано на лучших практиках из существующих модов
+
+guiTypes = {
+	containerWindowType = {
+		name = "region_struggle_window"
+		position = { x = 0 y = 0 }
+		size = { width = 1920 height = 1080 }
+		moveable = no
+		fullscreen = yes
+		
+		# Видимость - можно настроить под ваш тег или флаг
+		visible = {
+			always = yes
+			# has_country_flag = region_struggle_active_flag
+		}
+		
+		# ==========================================
+		# ФОН - КАРТА РОССИИ
+		# ==========================================
+		iconType = {
+			name = "rs_map_background"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_region_struggle_map_bg"
+		}
+		
+		# ==========================================
+		# ЗАГОЛОВОК
+		# ==========================================
+		instantTextBoxType = {
+			name = "rs_title"
+			position = { x = 70 y = 35 }
+			font = "hoi_24mb"
+			text = "Борьба за Регионы"
+			maxWidth = 1780
+			maxHeight = 50
+			format = center
+		}
+		
+		# ==========================================
+		# РЕГИОНЫ - ГРАФИКА + КНОПКИ
+		# Каждый регион имеет два элемента:
+		# 1. iconType - визуальное отображение (картинка региона)
+		# 2. buttonType - невидимая кнопка для клика
+		# ==========================================
+		
+		# --- МОСКВА (Регион 0) ---
+		iconType = { 
+			name = "region_moscow_gfx" 
+			position = { x = 760 y = 360 } 
+			quadTextureSprite = "GFX_region_moscow" 
+		}
+		buttonType = { 
+			name = "region_moscow_button" 
+			position = { x = 760 y = 360 } 
+			quadTextureSprite = "GFX_region_button_transparent" 
+			buttonText = "" 
+			effect = "scripted_gui = { region_struggle_window = { effect_on_region_click = { region_id = 0 } } }"
+		}
+		
+		# --- ЛЕНИНГРАД/СПБ (Регион 1) ---
+		iconType = { 
+			name = "region_leningrad_gfx" 
+			position = { x = 490 y = 180 } 
+			quadTextureSprite = "GFX_region_leningrad" 
+		}
+		buttonType = { 
+			name = "region_leningrad_button" 
+			position = { x = 490 y = 180 } 
+			quadTextureSprite = "GFX_region_button_transparent" 
+			buttonText = "" 
+			effect = "scripted_gui = { region_struggle_window = { effect_on_region_click = { region_id = 1 } } }"
+		}
+		
+		# --- СТАЛИНГРАД/ВОЛГОГРАД (Регион 2) ---
+		iconType = { 
+			name = "region_stalingrad_gfx" 
+			position = { x = 850 y = 550 } 
+			quadTextureSprite = "GFX_region_stalingrad" 
+		}
+		buttonType = { 
+			name = "region_stalingrad_button" 
+			position = { x = 850 y = 550 } 
+			quadTextureSprite = "GFX_region_button_transparent" 
+			buttonText = "" 
+			effect = "scripted_gui = { region_struggle_window = { effect_on_region_click = { region_id = 2 } } }"
+		}
+		
+		# --- УРАЛ/СВЕРДЛОВСК (Регион 3) ---
+		iconType = { 
+			name = "region_ural_gfx" 
+			position = { x = 1050 y = 450 } 
+			quadTextureSprite = "GFX_region_ural" 
+		}
+		buttonType = { 
+			name = "region_ural_button" 
+			position = { x = 1050 y = 450 } 
+			quadTextureSprite = "GFX_region_button_transparent" 
+			buttonText = "" 
+			effect = "scripted_gui = { region_struggle_window = { effect_on_region_click = { region_id = 3 } } }"
+		}
+		
+		# --- СИБИРЬ/НОВОСИБИРСК (Регион 4) ---
+		iconType = { 
+			name = "region_siberia_gfx" 
+			position = { x = 1350 y = 480 } 
+			quadTextureSprite = "GFX_region_siberia" 
+		}
+		buttonType = { 
+			name = "region_siberia_button" 
+			position = { x = 1350 y = 480 } 
+			quadTextureSprite = "GFX_region_button_transparent" 
+			buttonText = "" 
+			effect = "scripted_gui = { region_struggle_window = { effect_on_region_click = { region_id = 4 } } }"
+		}
+		
+		# --- ДАЛЬНИЙ ВОСТОК/ВЛАДИВОСТОК (Регион 5) ---
+		iconType = { 
+			name = "region_far_east_gfx" 
+			position = { x = 1700 y = 580 } 
+			quadTextureSprite = "GFX_region_far_east" 
+		}
+		buttonType = { 
+			name = "region_far_east_button" 
+			position = { x = 1700 y = 580 } 
+			quadTextureSprite = "GFX_region_button_transparent" 
+			buttonText = "" 
+			effect = "scripted_gui = { region_struggle_window = { effect_on_region_click = { region_id = 5 } } }"
+		}
+		
+		# --- КАЛИНИНГРАД (Регион 6) ---
+		iconType = { 
+			name = "region_kaliningrad_gfx" 
+			position = { x = 320 y = 280 } 
+			quadTextureSprite = "GFX_region_kaliningrad" 
+		}
+		buttonType = { 
+			name = "region_kaliningrad_button" 
+			position = { x = 320 y = 280 } 
+			quadTextureSprite = "GFX_region_button_transparent" 
+			buttonText = "" 
+			effect = "scripted_gui = { region_struggle_window = { effect_on_region_click = { region_id = 6 } } }"
+		}
+		
+		# --- КРЫМ (Регион 7) ---
+		iconType = { 
+			name = "region_crimea_gfx" 
+			position = { x = 680 y = 620 } 
+			quadTextureSprite = "GFX_region_crimea" 
+		}
+		buttonType = { 
+			name = "region_crimea_button" 
+			position = { x = 680 y = 620 } 
+			quadTextureSprite = "GFX_region_button_transparent" 
+			buttonText = "" 
+			effect = "scripted_gui = { region_struggle_window = { effect_on_region_click = { region_id = 7 } } }"
+		}
+		
+		# ==========================================
+		# ПРАВАЯ ПАНЕЛЬ ИНФОРМАЦИИ
+		# ==========================================
+		iconType = {
+			name = "rs_info_panel_bg"
+			position = { x = 1430 y = 145 }
+			quadTextureSprite = "GFX_region_struggle_info_panel"
+		}
+		
+		# Название выбранного региона
+		instantTextBoxType = {
+			name = "rs_selected_region_name"
+			position = { x = 1480 y = 190 }
+			font = "hoi_20mb"
+			text = "Выберите регион"
+			maxWidth = 360
+			maxHeight = 40
+			format = center
+		}
+		
+		# Статус контроля
+		instantTextBoxType = {
+			name = "rs_region_status"
+			position = { x = 1490 y = 245 }
+			font = "hoi_16mb"
+			text = "Статус: Нейтральный"
+			maxWidth = 340
+			maxHeight = 35
+			format = center
+		}
+		
+		# Влияние Красных
+		instantTextBoxType = {
+			name = "rs_red_influence_text"
+			position = { x = 1490 y = 310 }
+			font = "hoi_16mb"
+			text = "§RКрасные: $VALUE$%§!"
+			maxWidth = 340
+			maxHeight = 30
+			format = center
+		}
+		
+		# Влияние Белых
+		instantTextBoxType = {
+			name = "rs_white_influence_text"
+			position = { x = 1490 y = 350 }
+			font = "hoi_16mb"
+			text = "§WБелые: $VALUE$%§!"
+			maxWidth = 340
+			maxHeight = 30
+			format = center
+		}
+		
+		# Полоса влияния (фон)
+		iconType = { 
+			name = "rs_influence_bar_bg" 
+			position = { x = 1490 y = 400 } 
+			quadTextureSprite = "GFX_region_struggle_bar_bg" 
+		}
+		
+		# Полоса влияния Красных (динамическая)
+		iconType = { 
+			name = "rs_red_influence_bar" 
+			position = { x = 1490 y = 400 } 
+			quadTextureSprite = "GFX_region_struggle_red_bar" 
+		}
+		
+		# Полоса влияния Белых (динамическая)
+		iconType = { 
+			name = "rs_white_influence_bar" 
+			position = { x = 1490 y = 425 } 
+			quadTextureSprite = "GFX_region_struggle_white_bar" 
+		}
+		
+		# ==========================================
+		# КНОПКИ ДЕЙСТВИЙ
+		# ==========================================
+		
+		# Кнопка: Поддержать Красных
+		buttonType = { 
+			name = "rs_btn_support_red" 
+			position = { x = 1480 y = 480 } 
+			quadTextureSprite = "GFX_region_struggle_btn_red" 
+			buttonText = "Поддержать Красных"
+			effect = "scripted_gui = { region_struggle_window = { effect_boost_red = { region_id = ROOT.region_selected } } }"
+		}
+		
+		# Кнопка: Поддержать Белых
+		buttonType = { 
+			name = "rs_btn_support_white" 
+			position = { x = 1480 y = 550 } 
+			quadTextureSprite = "GFX_region_struggle_btn_white" 
+			buttonText = "Поддержать Белых"
+			effect = "scripted_gui = { region_struggle_window = { effect_boost_white = { region_id = ROOT.region_selected } } }"
+		}
+		
+		# Кнопка: Пропаганда (дополнительное действие)
+		buttonType = { 
+			name = "rs_btn_propaganda" 
+			position = { x = 1480 y = 620 } 
+			quadTextureSprite = "GFX_region_struggle_btn_action" 
+			buttonText = "Пропаганда"
+			# effect = ...
+		}
+		
+		# Кнопка: Экономическое давление (дополнительное действие)
+		buttonType = { 
+			name = "rs_btn_economic" 
+			position = { x = 1480 y = 690 } 
+			quadTextureSprite = "GFX_region_struggle_btn_action" 
+			buttonText = "Эконом. давление"
+			# effect = ...
+		}
+		
+		# Кнопка: Закрыть окно
+		buttonType = { 
+			name = "rs_btn_close" 
+			position = { x = 1480 y = 770 } 
+			quadTextureSprite = "GFX_region_struggle_btn_close" 
+			buttonText = "Закрыть"
+			effect = "close_window = region_struggle_window"
+		}
+		
+		# ==========================================
+		# НИЖНЯЯ ПАНЕЛЬ - ОБЩАЯ ИНФОРМАЦИЯ
+		# ==========================================
+		iconType = { 
+			name = "rs_bottom_bar" 
+			position = { x = 0 y = 1010 } 
+			quadTextureSprite = "GFX_region_struggle_bottom_bar" 
+		}
+		
+		instantTextBoxType = { 
+			name = "rs_total_red_regions" 
+			position = { x = 100 y = 1030 } 
+			font = "hoi_16mb" 
+			text = "§RКрасные регионы: $COUNT$§!" 
+			maxWidth = 300 
+			maxHeight = 30 
+		}
+		
+		instantTextBoxType = { 
+			name = "rs_total_white_regions" 
+			position = { x = 500 y = 1030 } 
+			font = "hoi_16mb" 
+			text = "§WБелые регионы: $COUNT$§!" 
+			maxWidth = 350 
+			maxHeight = 30 
+		}
+		
+		instantTextBoxType = { 
+			name = "rs_contested_regions" 
+			position = { x = 900 y = 1030 } 
+			font = "hoi_16mb" 
+			text = "§YОспариваемые: $COUNT$§!" 
+			maxWidth = 400 
+			maxHeight = 30 
+		}
+		
+		instantTextBoxType = { 
+			name = "rs_political_power_cost" 
+			position = { x = 1300 y = 1030 } 
+			font = "hoi_16mb" 
+			text = "Полит. власть: $PP$" 
+			maxWidth = 300 
+			maxHeight = 30 
+		}
+	}
+}
