@@ -1,0 +1,50 @@
+# Файл: common/scripted_gui/region_struggle_gui.txt
+
+region_struggle_window = {
+	# Инициализация при открытии окна (опционально)
+	on_open = {
+		# Можно сбрасывать выбранный регион или инициализировать переменные
+	}
+
+	# Обработчик клика по региону
+	# region_id передается из интерфейса как PREV.region_id
+	effect_on_region_click = {
+		set_variable = { root.region_selected = PREV.region_id }
+		
+		# Здесь можно проиграть звук клика
+		# play_sound = gui_click
+	}
+
+	# Действие: Усилить влияние (Красные / Советская власть)
+	effect_boost_red = {
+		if = {
+			limit = { check_variable = { root.region_selected = PREV.region_id } }
+			
+			# Пример логики: Тратим 5 политвласти
+			# add_political_power = -5
+			
+			# Логика изменения влияния (нужно адаптировать под вашу систему переменных)
+			# set_variable = { root.influence_red_ROOT = 1 } 
+			
+			# Запуск ивента для пересчета контроля
+			# country_event = { id = region_struggle.1 days = 1 }
+		}
+	}
+
+	# Действие: Усилить влияние (Белые / Противники)
+	effect_boost_white = {
+		if = {
+			limit = { check_variable = { root.region_selected = PREV.region_id } }
+			
+			# Пример логики
+			# add_political_power = -5
+			# set_variable = { root.influence_white_ROOT = 1 }
+		}
+	}
+	
+	# Проверка видимости
+	visible = { always = yes }
+	
+	# Обновление данных (вызывается каждый тик, если нужно динамическое обновление)
+	trigger_update = { always = yes }
+}

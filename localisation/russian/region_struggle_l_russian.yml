@@ -1,0 +1,29 @@
+# Файл: localisation/russian/region_struggle_l_russian.yml
+
+l_russian:
+	# Название окна
+	region_struggle_window_title: "Борьба за Регионы"
+	
+	# Названия регионов (примеры)
+	REGION_0_NAME: "Московский регион"
+	REGION_1_NAME: "Ленинградский регион"
+	REGION_2_NAME: "Сталинградский регион"
+	REGION_3_NAME: "Уральский регион"
+	REGION_4_NAME: "Сибирский регион"
+	REGION_5_NAME: "Дальневосточный регион"
+	
+	# Текст влияния
+	rs_red_influence_text: "Влияние Красных: §R$VALUE$§!"
+	rs_white_influence_text: "Влияние Белых: §W$VALUE$§!"
+	
+	# Кнопки действий
+	btn_support_red: "Поддержать Красных"
+	btn_support_white: "Поддержать Белых"
+	
+	# Описание механики
+	rs_mechanic_desc: "Выберите регион на карте и усильте влияние вашей фракции. Контроль над регионом дает бонусы к ресурсам и рекрутам."
+	
+	# Статусы контроля
+	rs_controlled_by_red: "§RПод контролем Красных§!"
+	rs_controlled_by_white: "§WПод контролем Белых§!"
+	rs_contested: "§YОспаривается§!"

@@ -1,0 +1,46 @@
+# Файл: common/decisions/region_struggle_decisions.txt
+
+region_struggle_category = {
+	icon = generic_operation
+	picture = "GFX_region_struggle_bg"
+	
+	visible = { 
+		always = yes 
+		# Можно добавить условие, например только для СССР или конкретной страны
+		# original_tag = SOV
+	}
+	
+	# Кнопка открытия GUI
+	open_button_effect = {
+		# Инициализируем переменные при первом открытии (если нужно)
+		if = {
+			limit = { NOT = { has_variable = root.region_selected } }
+			effect_init_region_variables = yes
+		}
+		
+		# Открываем окно
+		open_scripted_gui = region_struggle_window
+	}
+	
+	# Категория не удаляется автоматически
+	days_remove = -1
+	
+	# Описание категории
+	description = rs_mechanic_desc
+}
+
+# Пример решения для теста (можно удалить)
+test_open_region_gui = {
+	icon = generic_operation
+	visible = { always = yes }
+	
+	fire_only_once = no
+	
+	cost = 0
+	
+	complete_effect = {
+		open_scripted_gui = region_struggle_window
+	}
+	
+	ai_will_do = { factor = 0 } # ИИ не использует это
+}
