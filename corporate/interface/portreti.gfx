@@ -1,6 +1,0 @@
-SpriteTypes = {
-	SpriteType = {
-		name = "GFX_portrait_Shulgin"
-		texturefile = "gfx/leaders/OZN/Shulgin.png"
-	}
-}
