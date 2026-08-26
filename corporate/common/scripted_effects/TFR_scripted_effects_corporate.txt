@@ -1,0 +1,147 @@
+SOV_corporate_war_begins = {
+	OZN = {
+		every_state = {
+			limit = {
+				OR = {
+					state = 722
+					state = 213
+					state = 215
+					state = 147
+					state = 146
+					state = 208
+					state = 195
+					state = 216
+					state = 214
+					state = 244
+					state = 263
+					state = 209
+					state = 210
+					state = 242
+					state = 248
+					state = 573
+					state = 253
+					state = 252
+					state = 256
+					state = 581
+					state = 400
+					state = 399
+					state = 398
+					state = 653
+					state = 580
+					state = 397
+					state = 262
+					state = 351
+					state = 264
+					state = 247
+					state = 246
+				}
+			}
+			add_core_of = OZN
+			transfer_state_to = OZN
+		}	
+		every_state = {
+			limit = {
+				OZN = {
+					divisions_in_state = {
+						state = PREV
+						size > 0 
+					}
+				}
+			}
+			teleport_armies = {
+				to_state_array = OZN.owned_controlled_states
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = play_OZN_global
+			}
+			OZN = {
+				change_tag_from = SOV
+			}
+			clr_global_flag = play_OZN_global
+		}
+	}
+	if = {
+		limit = {
+			SOV = {
+				has_completed_focus = SOV_umom
+			}
+		}
+		OZN = {
+			add_idea = OZN_umom
+		}
+	}
+	WLB = {
+		every_state = {
+			limit = {
+				OR = {
+					state = 234
+					state = 235
+					state = 237
+					state = 236
+					state = 853
+					state = 238
+					state = 218
+					state = 217
+					state = 265
+					state = 401
+					state = 260
+					state = 240
+					state = 1283
+					state = 220
+					state = 239
+					state = 257
+					state = 258
+					state = 222
+					state = 224
+					state = 243
+					state = 205
+					state = 223
+					state = 254
+					state = 255
+					state = 245
+					state = 250
+					state = 251
+					state = 652
+					state = 651
+					state = 572
+				}
+			}
+			add_core_of = WLB
+			transfer_state_to = WLB
+		}	
+		every_state = {
+			limit = {
+				WLB = {
+					divisions_in_state = {
+						state = PREV
+						size > 0 
+					}
+				}
+			}
+			teleport_armies = {
+				to_state_array = WLB.owned_controlled_states
+			}
+		}
+		if = {
+			limit = {
+				has_global_flag = play_WLB_global
+			}
+			WLB = {
+				change_tag_from = SOV
+			}
+			clr_global_flag = play_WLB_global
+		}
+	}
+	if = {
+		limit = {
+			SOV = {
+				has_completed_focus = SOV_massoi
+			}
+		}
+		WLB = {
+			add_idea = WLB_massoi
+		}
+	}
+}

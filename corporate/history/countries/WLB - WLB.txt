@@ -1,0 +1,891 @@
+capital = 6174
+
+set_research_slots = 4
+set_convoys = 100
+set_stability = 0.45
+set_war_support = 0.25
+
+set_country_flag = developed_country
+
+
+set_technology = {
+	## Infantry ##
+	
+	infantry_weapons1 = 1
+	infantry_weapons2 = 1
+	infantry_weapons3 = 1
+	motorised_infantry = 1
+	infantry_rifle_upgrade = 1
+	infantry_rifle_upgrade2 = 1
+	infantry_rifle_upgrade3 = 1
+	upgraded_infantry_weapons1 = 1
+	support_weapons = 1
+	support_weapons2 = 1
+	support_weapons3 = 1
+	night_vision = 1
+	night_vision2 = 1
+	night_vision3 = 1
+	body_armor = 1
+	body_armor2 = 1
+	body_armor3 = 1
+	camouflage = 1
+	camouflage2 = 1
+	marines = 1
+	tech_mountaineers = 1
+	paratroopers = 1
+	tech_rangers = 1
+	basic_train = 1
+	mechanised_infantry1 = 1
+	mechanised_infantry2 = 1
+	mechanised_infantry3 = 1
+	light_mechanized_infantry1 = 1
+	light_mechanized_infantry2 = 1
+	
+	## Support Companies ##
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_field_hospital = 1
+	tech_logistics_company = 1
+	tech_military_police = 1
+	tech_signal_company = 1
+	tech_maintenance_company = 1
+	basic_railway = 1
+	forward_operating_base = 1
+	
+	## Artillery ##
+	gw_artillery = 1
+	artillery1 = 1
+	artillery2 = 1
+	interwar_antitank = 1
+	interwar_antiair = 1
+	rocket_artillery = 1
+	interwar_artillery = 1
+	sp_artillery1 = 1
+	self_propelled_aa1 = 1
+	antitank1 = 1
+	antitank2 = 1
+	antiair1 = 1
+	antiair2 = 1
+	antiair3 = 1
+	
+	## Air ##
+	attack_helicopter_1 = 1
+	utility_helicopter_1 = 1
+	
+	## Engineering ##
+	electronic_mechanical_engineering = 1
+	radio = 1
+	power_plants = 1
+	nuclear_reactors = 1
+	##nukes = 1
+	
+	## Industry ##
+	basic_machine_tools = 1
+	fuel_silos = 1
+	fuel_refining = 1
+}
+add_ideas = {
+	#Hidden Ideas
+	#National Spirits
+	#Ministers
+
+	#Laws
+	early_mobilization
+	high_trade
+	medium_taxes
+	lower_interest_rates
+	medium_welfare
+	low_conscription
+	high_female_service
+	high_supervision
+	higher_training
+	high_racial_integration
+	general_exemptions
+	high_safety
+	high_race
+	high_female
+	medium_prison
+	low_police
+	medium_education
+	#Development
+	low_poverty
+	medium_society
+	higher_academic
+	higher_farming
+	higher_industry
+	medium_military
+	
+	ZZZ_american_presidential_republic
+}
+set_popularities = {
+	social_liberal = 36
+	conservative = 18
+	market_liberal = 5
+	social_democrat = 33
+	authoritarian_democrat = 7
+	nationalist = 1
+}
+set_variable = {
+	var = WLB_politics_political_power_gain_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_stability_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_politics_stability_weekly_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_war_stability_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_party_popularity_stability_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_war_support_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_war_support_weekly_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_conscription_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_mobilization_speed_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_personal_expense_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_communist_drift_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_libertarian_socialist_drift_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_social_democrat_drift_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_social_liberal_drift_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_market_liberal_drift_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_conservative_drift_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_authoritarian_democrat_drift_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_nationalist_drift_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_fascist_drift_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_society_development_monthly_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_politics_poverty_development_monthly_dynamic_var
+	value = 0
+}
+
+#Economic Dynamic Modifier
+
+set_variable = {
+	var = WLB_economy_political_power_gain_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_stability_factor_dynamic_var
+	value = 0
+} 
+set_variable = {
+	var = WLB_economy_stability_weekly_dynamic_var
+	value = 0
+} 
+set_variable = {
+	var = WLB_economy_war_support_factor_dynamic_var
+	value = 0
+} 
+set_variable = {
+	var = WLB_economy_war_support_weekly_dynamic_var
+	value = 0
+} 
+set_variable = {
+	var = WLB_economy_consumer_goods_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_local_resources_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_global_building_slots_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_research_speed_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_economy_cost_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_trade_laws_cost_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_tax_laws_cost_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_factory_max_efficiency_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_factory_efficiency_gain_factor_dynamic_var
+	value = -0.2
+}
+set_variable = {
+	var = WLB_economy_production_factory_start_efficiency_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_line_change_production_efficiency_factor_dynamic_var
+	value = -0.2
+}
+set_variable = {
+	var = WLB_economy_production_lack_of_resource_penalty_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_fuel_gain_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_fuel_gain_factor_from_states_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_conversion_cost_civ_to_mil_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_conversion_cost_mil_to_civ_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_speed_buildings_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_industrial_capacity_factory_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_industrial_capacity_dockyard_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_military_factory_upkeep_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_dockyard_upkeep_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_speed_infrastructure_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_speed_industrial_complex_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_speed_office_park_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_speed_rail_way_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_speed_arms_factory_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_speed_dockyard_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_speed_power_plant_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_speed_nuclear_reactor_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_production_speed_energy_farm_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_industrial_development_monthly_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_poverty_development_monthly_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_farming_development_monthly_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_academic_development_monthly_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_society_development_monthly_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_income_growth_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_expense_growth_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_business_value_factor_dynamic_var
+	value = -0.1
+}
+set_variable = {
+	var = WLB_economy_personal_value_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_personal_expense_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_tax_business_rate_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_tax_personal_rate_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_interest_rate_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_economy_inflation_monthly_factor_dynamic_var
+	value = 0
+}
+
+#Military Dynamic Modifier
+
+set_variable = {
+	var = WLB_military_political_power_gain_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_war_support_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_war_support_weekly_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_weekly_casualties_war_support_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_weekly_convoys_war_support_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_weekly_bombing_war_support_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_experience_gain_army_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_experience_gain_army_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_experience_loss_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_training_time_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_max_command_power_dynamic_var
+	value = 20
+}
+set_variable = {
+	var = WLB_military_command_power_gain_mult_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_army_org_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_army_org_regain_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_org_loss_when_moving_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_army_strength_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_coordination_bonus_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_land_reinforce_rate_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_max_planning_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_planning_speed_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_max_dig_in_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_dig_in_speed_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_army_morale_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_army_attack_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_army_defence_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_breakthrough_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_army_speed_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_army_core_attack_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_army_core_defence_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_modifier_army_sub_unit_militia_attack_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_modifier_army_sub_unit_militia_defence_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_equipment_capture_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_out_of_supply_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_air_superiority_bonus_in_combat_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_supply_consumption_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_conscription_factor_dynamic_var
+	value = -0.35
+}
+set_variable = {
+	var = WLB_military_mobilization_speed_dynamic_var
+	value = -0.35
+}
+set_variable = {
+	var = WLB_military_resistance_decay_on_our_occupied_states_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_resistance_growth_on_our_occupied_states_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_terrain_penalty_reduction_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_acclimatization_hot_climate_gain_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_acclimatization_cold_climate_gain_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_pocket_penalty_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_mobilization_laws_cost_factor_dynamic_var
+	value = 0.5
+}
+set_variable = {
+	var = WLB_military_army_advisor_cost_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_land_doctrine_cost_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_battalion_upkeep_factor_dynamic_var
+	value = 0
+}
+set_variable = {
+	var = WLB_military_development_monthly_dynamic_var
+	value = 0
+}
+
+#Green New Deal Dynamic Modifier
+
+set_variable = {
+	var = WLB_gnd_inflation_monthly_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_political_power_gain_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_stability_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_stability_weekly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_war_support_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_war_support_weekly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_consumer_goods_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_industrial_capacity_factory_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_industrial_capacity_dockyard_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_production_factory_max_efficiency_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_line_change_production_efficiency_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_production_speed_buildings_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_production_speed_arms_factory_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_production_speed_industrial_complex_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_research_speed_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_compliance_growth_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_resistance_growth_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_resistance_decay_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_industrial_development_monthly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_poverty_development_monthly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_society_development_monthly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_income_growth_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_production_speed_rail_way_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_personal_expense_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_inflation_monthly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_conscription_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_monthly_population_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gnd_industry_repair_factor_var
+	value = 0
+}
+
+#Great Society Dyanmic Modifier
+
+set_variable = {
+	var = WLB_gs_political_power_gain_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_stability_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_stability_weekly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_war_support_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_war_support_weekly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_consumer_goods_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_industrial_capacity_factory_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_industrial_capacity_dockyard_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_production_factory_max_efficiency_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_line_change_production_efficiency_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_production_speed_buildings_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_production_speed_arms_factory_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_production_speed_industrial_complex_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_research_speed_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_compliance_growth_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_resistance_growth_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_resistance_decay_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_industrial_development_monthly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_poverty_development_monthly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_society_development_monthly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_income_growth_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_production_speed_rail_way_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_personal_expense_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_inflation_monthly_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_inflation_monthly_factor_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_conscription_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_monthly_population_dynamic_var
+	value = 0
+}
+
+set_variable = {
+	var = WLB_gs_industry_repair_factor_var
+	value = 0
+}

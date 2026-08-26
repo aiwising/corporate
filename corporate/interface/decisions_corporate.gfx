@@ -1,0 +1,7 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_SOV_sphera_banner"
+		texturefile = "gfx/interface/decisions/SOV/category/SOV_sphera_picture.png"
+		legacy_lazy_load = no
+	}
+}

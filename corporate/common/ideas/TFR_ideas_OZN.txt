@@ -1,0 +1,253 @@
+ideas = {
+	country = {
+		OZN_umom_idea = {
+			picture = SOV_navalny_protests
+			traits = {
+				ZZZ_blank_idea_trait
+			}
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.08
+				production_factory_max_efficiency_factor = 0.1
+				line_change_production_efficiency_factor = 0.15
+				stability_factor = 0.05
+				supply_consumption_factor = -0.1
+			}
+		}
+		SOV_neizbezhno_idea = {
+			picture = SOV_navalny_protests
+			traits = {
+				ZZZ_blank_idea_trait
+			}
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_gain = -0.15
+				stability_factor = -0.15
+				consumer_goods_factor = 0.08
+				industrial_capacity_factory = -0.1
+				local_resources_factor = -0.1
+				conscription_factor = -0.1
+			}
+		}
+		OZN_vzmyvaya_idea = {
+			picture = SOV_navalny_protests
+			traits = {
+				ZZZ_blank_idea_trait
+			}
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				air_range_factor = 0.15
+				air_cas_present_factor = 0.15
+				air_recon_factor = 0.2
+				air_mission_efficiency = 0.1
+				air_ace_generation_chance_factor = 0.25
+				industrial_capacity_equipment_type_air_equipment_factor = 0.1
+			}
+		}
+		OZN_economic_mobilization_idea = {
+            picture = generic_war_economy
+            allowed = { always = no }
+            modifier = {
+                production_speed_buildings_factor = 0.05
+                stability_factor = 0.03
+            }
+        }
+
+        OZN_sorting_automation_idea = {
+            picture = generic_production2
+            allowed = { always = no }
+            modifier = {
+                production_speed_industrial_complex_factor = 0.10
+                consumer_goods_factor = -0.03
+            }
+        }
+
+        OZN_arms_conglomerate_idea = {
+            picture = generic_army_effort
+            allowed = { always = no }
+            modifier = {
+                production_speed_arms_factory_factor = 0.10
+            }
+        }
+
+        OZN_resource_deals_idea = {
+            picture = generic_growing_economy
+            allowed = { always = no }
+            modifier = {
+                local_resources_factor = 0.10
+            }
+        }
+
+        OZN_economic_capstone_idea = {
+            picture = generic_growing_economy
+            allowed = { always = no }
+            modifier = {
+                production_factory_max_efficiency_factor = 0.05
+                consumer_goods_factor = -0.05
+            }
+        }
+
+        # ── Армия ──
+        OZN_war_economy_idea = {
+            picture = generic_war_economy
+            allowed = { always = no }
+            modifier = {
+                production_speed_arms_factory_factor = 0.10
+                consumer_goods_factor = 0.05
+            }
+        }
+
+        OZN_express_mobilization_idea = {
+            picture = generic_manpower
+            allowed = { always = no }
+            modifier = {
+                conscription = 0.03
+                recruitable_population_factor = 0.05
+            }
+        }
+
+        OZN_lightning_doctrine_idea = {
+            picture = generic_army_effort
+            allowed = { always = no }
+            modifier = {
+                army_speed_factor = 0.10
+                planning_speed_factor = 0.15
+            }
+        }
+
+        OZN_fortress_doctrine_idea = {
+            picture = generic_national_unity
+            allowed = { always = no }
+            modifier = {
+                army_org_factor = 0.10
+                local_resources_factor = 0.05
+            }
+        }
+
+        OZN_swarm_offense_idea = {
+            picture = generic_air_superiority
+            allowed = { always = no }
+            modifier = {
+                army_speed_factor = 0.05
+                war_support_factor = 0.05
+            }
+        }
+
+        OZN_swarm_defense_idea = {
+            picture = generic_air_superiority
+            allowed = { always = no }
+            modifier = {
+                army_org_factor = 0.05
+                stability_factor = 0.05
+            }
+        }
+
+        # ── Политика ──
+        OZN_war_cabinet_idea = {
+            picture = generic_national_unity
+            allowed = { always = no }
+            modifier = {
+                stability_factor = 0.05
+                war_support_factor = 0.05
+            }
+        }
+
+        OZN_yandex_support_idea = {
+            picture = generic_research
+            allowed = { always = no }
+            modifier = {
+                research_speed_factor = 0.05
+            }
+        }
+
+        OZN_sber_pressure_idea = {
+            picture = generic_growing_economy
+            allowed = { always = no }
+            modifier = {
+                local_resources_factor = 0.10
+                political_power_factor = -0.05
+            }
+        }
+
+        # ── Технологии ──
+        OZN_algorithm_idea = {
+            picture = generic_research
+            allowed = { always = no }
+            modifier = {
+                research_speed_factor = 0.05
+                political_power_factor = 0.05
+            }
+        }
+
+        OZN_predictive_ai_idea = {
+            picture = generic_research
+            allowed = { always = no }
+            modifier = {
+                planning_speed_factor = 0.10
+            }
+        }
+
+        OZN_drone_rnd_idea = {
+            picture = generic_air_superiority
+            allowed = { always = no }
+            modifier = {
+                production_speed_air_base_factor = 0.10
+            }
+        }
+
+        OZN_five_star_idea = {
+            picture = generic_national_unity
+            allowed = { always = no }
+            modifier = {
+                war_support_factor = 0.10
+                stability_factor = 0.10
+            }
+        }
+
+        OZN_tech_capstone_idea = {
+            picture = generic_growing_economy
+            allowed = { always = no }
+            modifier = {
+                research_speed_factor = 0.05
+                political_power_factor = 0.10
+            }
+        }
+
+        # ── Эндгейм ──
+        OZN_all_in_idea = {
+            picture = generic_national_unity
+            allowed = { always = no }
+            modifier = {
+                war_support_factor = 0.10
+                production_factory_max_efficiency_factor = 0.05
+            }
+        }
+
+        OZN_total_victory_idea = {
+            picture = generic_army_effort
+            allowed = { always = no }
+            modifier = {
+                army_org_factor = 0.10
+                war_support_factor = 0.15
+            }
+        }
+	}
+}
