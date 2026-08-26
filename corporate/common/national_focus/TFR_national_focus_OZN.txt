@@ -1,0 +1,646 @@
+focus_tree = {
+    id = OZN_war_focus_tree
+    default = no
+
+    country = {
+        factor = 0
+        modifier = { add = 10 tag = OZN }
+    }
+
+    focus = {
+        id = OZN_total_war
+        icon = GFX_focus_generic_war_economy
+        x = 9
+        y = 0
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+
+        completion_reward = {
+            OZN = {
+                add_political_power = 100
+                add_ideas = OZN_war_economy_idea
+            }
+        }
+    }
+
+    # ═══════════════════════════════════════════
+    # ЭКОНОМИКА
+    # ═══════════════════════════════════════════
+
+    focus = {
+        id = OZN_economic_mobilization
+        icon = GFX_focus_generic_production2
+        x = 1
+        y = 1
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_total_war }
+        completion_reward = {
+            OZN = { add_political_power = 30 add_ideas = OZN_economic_mobilization_idea }
+        }
+    }
+
+    focus = {
+        id = OZN_sorting_automation
+        icon = GFX_focus_generic_industry_1
+        x = 1
+        y = 2
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_economic_mobilization }
+        completion_reward = {
+            OZN = {
+                add_ideas = OZN_sorting_automation_idea
+                random_owned_controlled_state = {
+                    limit = { free_building_slots = { building = industrial_complex size > 0 } }
+                    add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = OZN_arms_conglomerate
+        icon = GFX_focus_generic_army_effort1
+        x = 1
+        y = 3
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_sorting_automation }
+        completion_reward = {
+            OZN = {
+                add_ideas = OZN_arms_conglomerate_idea
+                random_owned_controlled_state = {
+                    limit = { free_building_slots = { building = arms_factory size > 0 } }
+                    add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = OZN_resource_deals
+        icon = GFX_focus_generic_trade
+        x = 1
+        y = 4
+        cost = 5
+        cancelable = no
+        available = {
+            original_tag = SOV
+            check_variable = { var = corporate_capital value = 300 compare = greater_than_or_equals }
+        }
+        prerequisite = { focus = OZN_arms_conglomerate }
+        completion_reward = {
+            OZN = {
+                subtract_from_variable = { corporate_capital = 300 }
+                add_political_power = 50
+                add_ideas = OZN_resource_deals_idea
+            }
+        }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_strategic_losses
+        icon = GFX_focus_generic_growing_economy
+        x = 1
+        y = 5
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_resource_deals }
+        completion_reward = {
+            OZN = {
+                add_political_power = 80
+                add_ideas = OZN_strategic_losses_idea
+                custom_effect_tooltip = OZN_strategic_losses_tt
+            }
+        }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_card_upsell_blitz
+        icon = GFX_focus_generic_bank
+        x = 1
+        y = 6
+        cost = 3
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_strategic_losses }
+        completion_reward = {
+            OZN = {
+                add_to_variable = { corporate_capital = 300 }
+                add_political_power = 50
+            }
+        }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_return_loophole_farming
+        icon = GFX_focus_generic_trade
+        x = 1
+        y = 7
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_card_upsell_blitz }
+        completion_reward = {
+            OZN = { add_ideas = OZN_return_loophole_idea }
+        }
+    }
+
+    focus = {
+        id = OZN_economic_capstone
+        icon = GFX_focus_generic_growing_economy
+        x = 1
+        y = 8
+        cost = 7
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_return_loophole_farming }
+        completion_reward = {
+            OZN = { add_political_power = 100 add_ideas = OZN_economic_capstone_idea }
+        }
+    }
+
+    # ═══════════════════════════════════════════
+    # АРМИЯ
+    # ═══════════════════════════════════════════
+
+    focus = {
+        id = OZN_courier_conscription
+        icon = GFX_focus_generic_manpower
+        x = 6
+        y = 1
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_total_war }
+        completion_reward = {
+            OZN = { add_manpower = 200000 add_ideas = OZN_express_mobilization_idea }
+        }
+    }
+
+    focus = {
+        id = OZN_doctrine_choice
+        icon = GFX_focus_generic_land_doctrine
+        x = 6
+        y = 2
+        cost = 2
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_courier_conscription }
+        completion_reward = {
+            OZN = { custom_effect_tooltip = OZN_doctrine_choice_tt }
+        }
+    }
+
+    focus = {
+        id = OZN_lightning_delivery
+        icon = GFX_focus_generic_blitzkrieg
+        x = 5
+        y = 3
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_doctrine_choice }
+        mutually_exclusive = { focus = OZN_fortress_logistics }
+        completion_reward = {
+            OZN = {
+                set_country_flag = OZN_doctrine_lightning
+                add_ideas = OZN_lightning_doctrine_idea
+                army_experience = 40
+            }
+        }
+    }
+
+    focus = {
+        id = OZN_fortress_logistics
+        icon = GFX_focus_generic_defense
+        x = 7
+        y = 3
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_doctrine_choice }
+        mutually_exclusive = { focus = OZN_lightning_delivery }
+        completion_reward = {
+            OZN = {
+                set_country_flag = OZN_doctrine_fortress
+                add_ideas = OZN_fortress_doctrine_idea
+            }
+        }
+    }
+
+    focus = {
+        id = OZN_drone_swarm_doctrine
+        icon = GFX_focus_generic_air_doctrine1
+        x = 6
+        y = 4
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_lightning_delivery }
+        prerequisite = { focus = OZN_fortress_logistics }
+        completion_reward = {
+            OZN = {
+                add_equipment_to_stockpile = { type = CAS_equipment_1 amount = 150 producer = OZN }
+                if = {
+                    limit = { has_country_flag = OZN_doctrine_lightning }
+                    add_ideas = OZN_swarm_offense_idea
+                }
+                else_if = {
+                    limit = { has_country_flag = OZN_doctrine_fortress }
+                    add_ideas = OZN_swarm_defense_idea
+                }
+            }
+        }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_scooter_blitzkorps
+        icon = GFX_focus_generic_blitzkrieg
+        x = 6
+        y = 5
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_drone_swarm_doctrine }
+        completion_reward = {
+            OZN = { add_ideas = OZN_scooter_blitzkorps_idea custom_effect_tooltip = OZN_scooter_blitzkorps_tt }
+        }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_dark_store_garrisons
+        icon = GFX_focus_generic_defense
+        x = 6
+        y = 6
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_scooter_blitzkorps }
+        completion_reward = {
+            OZN = { add_ideas = OZN_dark_store_idea }
+        }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_thermobag_special_forces
+        icon = GFX_focus_generic_army_effort1
+        x = 6
+        y = 7
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_dark_store_garrisons }
+        completion_reward = {
+            OZN = {
+                add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 producer = OZN }
+                add_ideas = OZN_thermobag_idea
+            }
+        }
+    }
+
+    # ★ НОВОЕ (капстоун ветки)
+    focus = {
+        id = OZN_military_capstone
+        icon = GFX_focus_generic_national_unity
+        x = 6
+        y = 8
+        cost = 7
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_thermobag_special_forces }
+        completion_reward = {
+            OZN = { add_ideas = OZN_military_capstone_idea army_experience = 50 }
+        }
+    }
+
+    # ═══════════════════════════════════════════
+    # ПОЛИТИКА
+    # ═══════════════════════════════════════════
+
+    focus = {
+        id = OZN_war_cabinet
+        icon = GFX_focus_generic_political_pressure
+        x = 12
+        y = 1
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_total_war }
+        completion_reward = {
+            OZN = { add_political_power = 50 add_ideas = OZN_war_cabinet_idea }
+        }
+    }
+
+    focus = {
+        id = OZN_courier_diplomacy
+        icon = GFX_focus_generic_diplomacy1
+        x = 12
+        y = 2
+        cost = 3
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_war_cabinet }
+        completion_reward = {
+            OZN = { add_political_power = 50 custom_effect_tooltip = OZN_courier_diplomacy_tt }
+        }
+    }
+
+    focus = {
+        id = OZN_yandex_negotiations
+        icon = GFX_focus_generic_alliance1
+        x = 11
+        y = 3
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_courier_diplomacy }
+        completion_reward = { OZN = { add_ideas = OZN_yandex_support_idea } }
+    }
+
+    focus = {
+        id = OZN_sber_pressure
+        icon = GFX_focus_generic_bank
+        x = 13
+        y = 3
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_courier_diplomacy }
+        completion_reward = {
+            OZN = { add_to_variable = { corporate_capital = 400 } add_ideas = OZN_sber_pressure_idea }
+        }
+    }
+
+    focus = {
+        id = OZN_absorb_partners
+        icon = GFX_focus_generic_national_unity
+        x = 12
+        y = 4
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_yandex_negotiations focus = OZN_sber_pressure }
+        completion_reward = { OZN = { add_political_power = 100 } }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_premium_subscription_mandate
+        icon = GFX_focus_generic_propaganda
+        x = 12
+        y = 5
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_absorb_partners }
+        completion_reward = {
+            OZN = { add_political_power = 80 add_ideas = OZN_premium_mandate_idea }
+        }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_review_bot_farm
+        icon = GFX_focus_generic_propaganda
+        x = 12
+        y = 6
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_premium_subscription_mandate }
+        completion_reward = {
+            OZN = { add_ideas = OZN_review_bot_idea custom_effect_tooltip = OZN_review_bot_tt }
+        }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_seller_negotiation_summit
+        icon = GFX_focus_generic_diplomacy1
+        x = 12
+        y = 7
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_review_bot_farm }
+        completion_reward = {
+            OZN = { add_to_variable = { corporate_capital = 400 } add_political_power = 50 }
+        }
+    }
+
+    # ★ НОВОЕ (капстоун ветки)
+    focus = {
+        id = OZN_political_capstone
+        icon = GFX_focus_generic_national_unity
+        x = 12
+        y = 8
+        cost = 7
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_seller_negotiation_summit }
+        completion_reward = {
+            OZN = { add_political_power = 100 add_ideas = OZN_political_capstone_idea }
+        }
+    }
+
+    # ═══════════════════════════════════════════
+    # ТЕХНОЛОГИИ
+    # ═══════════════════════════════════════════
+
+    focus = {
+        id = OZN_rating_algorithm
+        icon = GFX_focus_generic_research1
+        x = 18
+        y = 1
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_total_war }
+        completion_reward = {
+            OZN = { add_to_variable = { marketplace_rating = 0.3 } add_ideas = OZN_algorithm_idea }
+        }
+    }
+
+    focus = {
+        id = OZN_predictive_ai
+        icon = GFX_focus_generic_research1
+        x = 17
+        y = 2
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_rating_algorithm }
+        completion_reward = {
+            OZN = {
+                add_tech_bonus = { name = OZN_predictive_bonus bonus = 0.5 uses = 2 category = electronics }
+                add_ideas = OZN_predictive_ai_idea
+            }
+        }
+    }
+
+    focus = {
+        id = OZN_drone_rnd
+        icon = GFX_focus_generic_air_doctrine1
+        x = 19
+        y = 2
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_rating_algorithm }
+        completion_reward = {
+            OZN = {
+                add_tech_bonus = { name = OZN_drone_rnd_bonus bonus = 0.5 uses = 2 category = air_equipment }
+                add_ideas = OZN_drone_rnd_idea
+            }
+        }
+    }
+
+    focus = {
+        id = OZN_five_star_campaign
+        icon = GFX_focus_generic_propaganda
+        x = 18
+        y = 3
+        cost = 5
+        cancelable = no
+        available = {
+            original_tag = SOV
+            check_variable = { var = marketplace_rating value = 4.5 compare = greater_than_or_equals }
+        }
+        prerequisite = { focus = OZN_predictive_ai focus = OZN_drone_rnd }
+        completion_reward = {
+            OZN = { add_war_support = 0.15 add_manpower = 100000 add_ideas = OZN_five_star_idea }
+        }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_countdown_timer_psyops
+        icon = GFX_focus_generic_propaganda
+        x = 18
+        y = 4
+        cost = 3
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_five_star_campaign }
+        completion_reward = {
+            OZN = { add_ideas = OZN_countdown_psyops_idea custom_effect_tooltip = OZN_countdown_psyops_tt }
+        }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_algorithm_black_box
+        icon = GFX_focus_generic_research1
+        x = 18
+        y = 5
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_countdown_timer_psyops }
+        completion_reward = {
+            OZN = {
+                add_tech_bonus = { name = OZN_blackbox_bonus bonus = 0.5 uses = 2 category = electronics }
+                add_ideas = OZN_blackbox_idea
+            }
+        }
+    }
+
+    # ★ НОВОЕ
+    focus = {
+        id = OZN_ai_customer_support_bot
+        icon = GFX_focus_generic_propaganda
+        x = 18
+        y = 6
+        cost = 5
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_algorithm_black_box }
+        completion_reward = {
+            OZN = { add_ideas = OZN_support_bot_idea custom_effect_tooltip = OZN_support_bot_tt }
+        }
+    }
+
+    focus = {
+        id = OZN_tech_capstone
+        icon = GFX_focus_generic_growing_economy
+        x = 18
+        y = 7
+        cost = 7
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_ai_customer_support_bot }
+        completion_reward = {
+            OZN = { add_political_power = 100 add_ideas = OZN_tech_capstone_idea }
+        }
+    }
+
+    # ═══════════════════════════════════════════
+    # КОНВЕРГЕНЦИЯ И ЭНДГЕЙМ
+    # ═══════════════════════════════════════════
+
+    focus = {
+        id = OZN_two_front_war
+        icon = GFX_focus_generic_national_unity
+        x = 9
+        y = 10
+        cost = 3
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = {
+            focus = OZN_economic_capstone
+            focus = OZN_military_capstone
+            focus = OZN_political_capstone
+            focus = OZN_tech_capstone
+        }
+        completion_reward = {
+            OZN = {
+                add_war_support = 0.10
+                add_ideas = OZN_all_in_idea
+                set_country_flag = OZN_hostile_takeover_unlocked
+            }
+        }
+    }
+
+    focus = {
+        id = OZN_hostile_takeover
+        icon = GFX_focus_generic_growing_economy
+        x = 7
+        y = 11
+        cost = 7
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_two_front_war }
+        mutually_exclusive = { focus = OZN_full_conquest }
+        completion_reward = {
+            OZN = { add_political_power = 200 custom_effect_tooltip = OZN_hostile_takeover_tt }
+        }
+    }
+
+    focus = {
+        id = OZN_full_conquest
+        icon = GFX_focus_generic_army_effort1
+        x = 11
+        y = 11
+        cost = 7
+        cancelable = no
+        available = { original_tag = SOV }
+        prerequisite = { focus = OZN_two_front_war }
+        mutually_exclusive = { focus = OZN_hostile_takeover }
+        completion_reward = {
+            OZN = { add_ideas = OZN_total_victory_idea army_experience = 60 }
+        }
+    }
+}

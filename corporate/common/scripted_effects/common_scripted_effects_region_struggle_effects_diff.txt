@@ -1,0 +1,147 @@
+--- common/scripted_effects/region_struggle_effects.txt (原始)
+
+
++++ common/scripted_effects/region_struggle_effects.txt (修改后)
+# Файл: common/scripted_effects/region_struggle_effects.txt
+
+# ==========================================
+# СКРИПТОВЫЕ ЭФФЕКТЫ ДЛЯ БОРЬБЫ ЗА РЕГИОНЫ
+# ==========================================
+
+# Эффект: Усилить влияние Красных в выбранном регионе
+effect_boost_red_influence = {
+        # Получаем ID выбранного региона
+        set_temp_variable = { selected_region = root.region_selected }
+
+        # Пример логики для региона 0 (нужно расширить через switch или if для всех регионов)
+        if = {
+                limit = { check_variable = { root.region_selected = 0 } }
+
+                # Увеличиваем влияние красных
+                add_to_variable = { root.region_0_red_influence = 10 }
+
+                # Тратим ресурс (например, политическую власть)
+                add_political_power = -5
+
+                # Проверка на захват региона
+                if = {
+                        limit = {
+                                check_variable = { root.region_0_red_influence > root.region_0_white_influence }
+                                check_variable = { root.region_0_controlled_by = 2 } # 2 = нейтрально или белый
+                        }
+                        set_variable = { root.region_0_controlled_by = 1 } # 1 = красный
+                        # Здесь можно дать бонусы за захват
+                        custom_effect_tooltip = region_captured_red_tt
+                }
+        }
+
+        # Повторить для других регионов (1, 2, 3...)
+        # Для оптимизации лучше использовать цикл или switch_case из моддинговых библиотек
+
+        if = {
+                limit = { check_variable = { root.region_selected = 1 } }
+                add_to_variable = { root.region_1_red_influence = 10 }
+                add_political_power = -5
+        }
+
+        if = {
+                limit = { check_variable = { root.region_selected = 2 } }
+                add_to_variable = { root.region_2_red_influence = 10 }
+                add_political_power = -5
+        }
+
+        if = {
+                limit = { check_variable = { root.region_selected = 3 } }
+                add_to_variable = { root.region_3_red_influence = 10 }
+                add_political_power = -5
+        }
+
+        if = {
+                limit = { check_variable = { root.region_selected = 4 } }
+                add_to_variable = { root.region_4_red_influence = 10 }
+                add_political_power = -5
+        }
+
+        if = {
+                limit = { check_variable = { root.region_selected = 5 } }
+                add_to_variable = { root.region_5_red_influence = 10 }
+                add_political_power = -5
+        }
+}
+
+# Эффект: Усилить влияние Белых в выбранном регионе
+effect_boost_white_influence = {
+        set_temp_variable = { selected_region = root.region_selected }
+
+        if = {
+                limit = { check_variable = { root.region_selected = 0 } }
+                add_to_variable = { root.region_0_white_influence = 10 }
+                add_political_power = -5
+        }
+
+        if = {
+                limit = { check_variable = { root.region_selected = 1 } }
+                add_to_variable = { root.region_1_white_influence = 10 }
+                add_political_power = -5
+        }
+
+        if = {
+                limit = { check_variable = { root.region_selected = 2 } }
+                add_to_variable = { root.region_2_white_influence = 10 }
+                add_political_power = -5
+        }
+
+        if = {
+                limit = { check_variable = { root.region_selected = 3 } }
+                add_to_variable = { root.region_3_white_influence = 10 }
+                add_political_power = -5
+        }
+
+        if = {
+                limit = { check_variable = { root.region_selected = 4 } }
+                add_to_variable = { root.region_4_white_influence = 10 }
+                add_political_power = -5
+        }
+
+        if = {
+                limit = { check_variable = { root.region_selected = 5 } }
+                add_to_variable = { root.region_5_white_influence = 10 }
+                add_political_power = -5
+        }
+}
+
+# Эффект: Инициализация переменных регионов (вызывать при старте игры или мода)
+effect_init_region_variables = {
+        # Регион 0 - Москва
+        set_variable = { root.region_0_red_influence = 50 }
+        set_variable = { root.region_0_white_influence = 50 }
+        set_variable = { root.region_0_controlled_by = 2 } # 2 = нейтрально
+
+        # Регион 1 - Ленинград
+        set_variable = { root.region_1_red_influence = 60 }
+        set_variable = { root.region_1_white_influence = 40 }
+        set_variable = { root.region_1_controlled_by = 1 } # 1 = красный
+
+        # Регион 2 - Сталинград
+        set_variable = { root.region_2_red_influence = 40 }
+        set_variable = { root.region_2_white_influence = 60 }
+        set_variable = { root.region_2_controlled_by = 3 } # 3 = белый
+
+        # Регион 3 - Урал
+        set_variable = { root.region_3_red_influence = 50 }
+        set_variable = { root.region_3_white_influence = 50 }
+        set_variable = { root.region_3_controlled_by = 2 }
+
+        # Регион 4 - Сибирь
+        set_variable = { root.region_4_red_influence = 70 }
+        set_variable = { root.region_4_white_influence = 30 }
+        set_variable = { root.region_4_controlled_by = 1 }
+
+        # Регион 5 - Дальний Восток
+        set_variable = { root.region_5_red_influence = 30 }
+        set_variable = { root.region_5_white_influence = 70 }
+        set_variable = { root.region_5_controlled_by = 3 }
+
+        # Переменная для отслеживания выбранного региона
+        set_variable = { root.region_selected = -1 } # -1 = ничего не выбрано
+}

@@ -1,0 +1,30 @@
+SpriteTypes = {
+	SpriteType = {
+		name = "GFX_focus_SOV_neizbezhno"
+		texturefile = "gfx/interface/goals/SOV/GFX_focus_SOV_neizbezhno.png"
+	}
+	SpriteType = {
+		name = "GFX_focus_SOV_massoi"
+		texturefile = "gfx/interface/goals/SOV/GFX_focus_SOV_massoi.png"
+	}
+	SpriteType = {
+		name = "GFX_focus_SOV_umom"
+		texturefile = "gfx/interface/goals/SOV/GFX_focus_SOV_umom.png"
+	}
+	SpriteType = {
+		name = "GFX_focus_SOV_spam"
+		texturefile = "gfx/interface/goals/SOV/GFX_focus_SOV_spam.png"
+	}
+	SpriteType = {
+		name = "GFX_focus_SOV_vzmyvaya"
+		texturefile = "gfx/interface/goals/SOV/GFX_focus_SOV_vzmyvaya.png"
+	}
+	SpriteType = {
+		name = "GFX_focus_SOV_dvor"
+		texturefile = "gfx/interface/goals/SOV/GFX_focus_SOV_dvor.png"
+	}
+	SpriteType = {
+		name = "GFX_focus_SOV_courier"
+		texturefile = "gfx/interface/goals/SOV/GFX_focus_SOV_courier.png"
+	}
+}

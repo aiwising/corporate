@@ -1,0 +1,47 @@
+add_namespace = corporate
+
+country_event = {
+    id = corporate.1
+    title = corporate.1.t
+    desc = corporate.1.d
+    picture = GFX_corporate_1
+    
+    is_triggered_only = yes
+    fire_only_once = yes
+    
+    option = {
+        name = corporate.1.a
+        set_country_flag = SOV_corporate_flag
+        load_focus_tree = SOV_corporate_tree
+        activate_mission = SOV_civil_war_mission
+    }
+}
+country_event = {
+    id = corporate.2
+    title = corporate.2.t
+    desc = corporate.2.d
+    picture = GFX_corporate_2
+    
+    is_triggered_only = yes
+    fire_only_once = yes
+    
+    option = {
+        name = corporate.2.a
+        set_country_flag = SOV_ozon_flag
+        custom_effect_tooltip = SOV_mi_vibrali_ozon_tooltip
+        hidden_effect = {
+            complete_national_focus = SOV_umom
+            set_global_flag = play_OZN_global
+            SOV_corporate_war_begins = yes
+        }
+    }
+    option = {
+        name = corporate.2.b
+        set_country_flag = SOV_wb_flag
+        custom_effect_tooltip = SOV_mi_vibrali_wb_tooltip
+        hidden_effect = {
+            complete_national_focus = SOV_massoi
+            set_global_flag = play_WLB_global
+        }
+    }
+}
